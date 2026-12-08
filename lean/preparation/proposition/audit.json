@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 2 and k = 1 are included, as are composite n and exponents above 1.",
+      "clause": "integer-range",
+      "conclusion": "The bound is required at every admissible pair (n,k).",
+      "definitions": "n is the arithmetic-function argument. k is the ordinary integral exponent parameter.",
+      "dependencies": "PDF §4 p. 13, MathML mm202 and mm203, and the two implication hypotheses in the frozen Lean declaration.",
+      "hypotheses": "The thresholds are inclusive. The numerical checks on prime n in the introduction to §4 impose no additional hypothesis.",
+      "nonvacuity": "The pair n = 2, k = 1 satisfies both hypotheses.",
+      "quantifiers": "The independent universal quantifiers commute. Every integer in either range has a unique natural-number representative.",
+      "scope_and_credit": "Stoyan Dimitrov and Meglena Lazarova, Conjecture 4, Mathematics 14(21), 3935 (2026).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source normalizations at n = 1 agree with these arithmetic functions. The inequality begins at n = 2, where the values are 1, 3, 3.",
+      "clause": "arithmetic-functions",
+      "conclusion": "Cast the three positive integer values to real numbers before forming the inequality.",
+      "definitions": "Nat.totient counts coprime residues in the stated range. The product over n.primeFactors encodes Dedekind ψ with each factorization exponent. ArithmeticFunction.sigma 1 sums each positive divisor to the first power.",
+      "dependencies": "PDF §1 pp. 1–2, Mathlib Nat.totient_eq_prod_factorization and ArithmeticFunction.sigma_one_apply, and pinned OeisA344695GcdSigmaPsiPrimes.psi_prod for the proof adapter.",
+      "hypotheses": "For any prime factor in the product its factorization exponent is at least 1. The entire target domain has n ≠ 0.",
+      "nonvacuity": "The totient counts 1, the ψ factors are positive, and the divisor sum includes 1.",
+      "quantifiers": "The same functions are evaluated at each admissible n.",
+      "scope_and_credit": "Definitions follow the original paper. The Lean code uses the corresponding Mathlib definitions and the frozen Dedekind product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, k = 1 the original quotient is 17/4.",
+      "clause": "mixed-quotient",
+      "conclusion": "The left side is the real quotient of the three-term numerator by the six-factor denominator.",
+      "definitions": "With a = φ(n), b = ψ(n), c = σ(n), each of a(b+c), b(a+c), and c(a+b) contributes one cubed kth power in the numerator. The denominator contains all six indicated kth powers.",
+      "dependencies": "PDF §4 p. 13, MathML mm204. The frozen target takes each pairwise sum to its indicated power after addition.",
+      "hypotheses": "a, b, c and all three pairwise sums are strictly positive for n ≥ 2.",
+      "nonvacuity": "The denominator is strictly positive on the full domain. Real division agrees with the ordinary source quotient.",
+      "quantifiers": "The same k occurs in every factor for each admissible n.",
+      "scope_and_credit": "This is the mixed-product formula of Part 4 Conjecture 4. Theorem 4 gives its exponent-one instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the right side expands to (3n³ − 3n² + 3n − 1)/(n³ − n²), as in Theorem 4, equation (24).",
+      "clause": "right-bound",
+      "conclusion": "The frozen ≥ has the left quotient on its greater-or-equal side with the exact stated lower bound on the right.",
+      "definitions": "N is n coerced to ℝ. The numerator has coefficient 2 on N^(3k) and coefficient 1 on (N−1)^(3k). The denominator is N^(2k)(N−1)^k.",
+      "dependencies": "PDF §4 p. 13 for the full comparison, and §3 p. 9, equation (24), for the exponent-one check.",
+      "hypotheses": "n ≥ 2 makes N − 1 and N positive.",
+      "nonvacuity": "The right denominator is strictly positive at every admissible pair. At n = 2, k = 1 the bound is attained.",
+      "quantifiers": "The right side uses the same n and k as the left side.",
+      "scope_and_credit": "The original authors state the general bound as a conjecture and establish only k = 1 in that article. The fixed TrureTuring declaration proves all admissible exponents.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16b7e7cda90c962e4b61ff3007eab891be37fa16a5455e82203ed8e1f914cbe1",
+  "repository": "lean4human/L4H-20261208-092357-2450-DimitrovLazarovaPart4MixedProductQuotientC4",
+  "reviewer_operation": "site-review-F7lP0-Y3jCrR5-Gan9D_zn6HElTI0r3Tnbs7CayzXlk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The publisher version has one inequality in §4 Conjecture 4 for all integers n ≥ 2 and k ≥ 1. Definitions, both quantifiers, all powered terms, both denominators, and the direction agree with the fixed Lean declaration and the bilingual publication. Theorem 4 supports k = 1 and §5 records the full conjecture as open in that article.",
+  "source_digest": "95c2ae87c932eea076b86ea62c31a17b722f1e162c2190c6d7c9410d3f5940d3",
+  "target_id": "proposition"
+}

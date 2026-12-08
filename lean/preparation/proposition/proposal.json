@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n \\ge 2$ and $k \\ge 1$",
+      "id": "integer-range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\varphi(n)$ is Euler’s totient, the number of positive integers at most $n$ that are coprime to $n$. The Dedekind psi function is $\\psi(n)=\\prod_{p\\mid n}p^{v_p(n)-1}(p+1)$, where the product runs over distinct prime divisors and $v_p(n)$ is the exponent of $p$ in $n$. The divisor-sum function is $\\sigma(n)=\\sum_{d\\mid n}d$, where $d$ runs over the positive divisors of $n$. All three functions take the value $1$ at $n=1$. In the inequality, both quotients and the subtraction $n-1$ are over the real numbers.",
+      "id": "arithmetic-functions",
+      "lean_fragment": "let a : ℝ := Nat.totient n\n  let psi : ℕ := n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{a^{3k}(b+c)^{3k}+b^{3k}(a+c)^{3k}+c^{3k}(a+b)^{3k}}{a^kb^kc^k(a+b)^k(b+c)^k(a+c)^k}",
+      "id": "mixed-quotient",
+      "lean_fragment": "(a ^ (3 * k) * (b + c) ^ (3 * k) +\n    b ^ (3 * k) * (a + c) ^ (3 * k) +\n    c ^ (3 * k) * (a + b) ^ (3 * k)) /\n    (a ^ k * b ^ k * c ^ k * (a + b) ^ k * (b + c) ^ k * (a + c) ^ k) ≥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ge\\frac{2n^{3k}+(n-1)^{3k}}{n^{2k}(n-1)^k}",
+      "id": "right-bound",
+      "lean_fragment": "(a ^ k * b ^ k * c ^ k * (a + b) ^ k * (b + c) ^ k * (a + c) ^ k) ≥\n  (2 * N ^ (3 * k) + (N - 1) ^ (3 * k)) / (N ^ (2 * k) * (N - 1) ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db53241a19fc6ffdcc22e1ea5294e4e60daf7468",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the complete mixed-product quotient and the explicit lower bound for every n ≥ 2 and k ≥ 1.",
+      "credit": "Stoyan Dimitrov and Meglena Lazarova pose the full conjecture and prove k = 1. The fixed TrureTuring declaration DimitrovPartFourC4.result proves the full target with the arithmetic prerequisites credited in its source.",
+      "motivation": "The authors extend the rational lower bound for a mixed expression in three arithmetic functions from the exponent-one theorem to an arbitrary positive integral exponent.",
+      "statement": "For every pair of integers $n \\ge 2$ and $k \\ge 1$, let $a=\\varphi(n)$, $b=\\psi(n)$, and $c=\\sigma(n)$. Then\n\n$$\\begin{aligned}&\\frac{a^{3k}(b+c)^{3k}+b^{3k}(a+c)^{3k}+c^{3k}(a+b)^{3k}}{a^kb^kc^k(a+b)^k(b+c)^k(a+c)^k}\\\\ &\\quad\\ge\\frac{2n^{3k}+(n-1)^{3k}}{n^{2k}(n-1)^k}.\\end{aligned}$$",
+      "title": "Dimitrov and Lazarova, Part 4, Conjecture 4 on a quotient of powers of mixed products"
+    },
+    "zh": {
+      "contribution": "Lean 题面保留原式的分子、分母及下界，覆盖全部 n ≥ 2、k ≥ 1。",
+      "credit": "Stoyan Dimitrov 与 Meglena Lazarova 提出猜想并证明 k = 1。TrureTuring 固定声明 DimitrovPartFourC4.result 覆盖完整范围，上游算术引理沿用其来源署名。",
+      "motivation": "作者把三个算术函数的混合乘积商的显式下界从一次幂推广到任意正整数指数。",
+      "statement": "对任意整数 $n \\ge 2$、$k \\ge 1$，令 $a=\\varphi(n)$、$b=\\psi(n)$、$c=\\sigma(n)$。则\n\n$$\\begin{aligned}&\\frac{a^{3k}(b+c)^{3k}+b^{3k}(a+c)^{3k}+c^{3k}(a+b)^{3k}}{a^kb^kc^k(a+b)^k(b+c)^k(a+c)^k}\\\\ &\\quad\\ge\\frac{2n^{3k}+(n-1)^{3k}}{n^{2k}(n-1)^k}.\\end{aligned}$$",
+      "title": "Dimitrov 与 Lazarova 第四篇猜想 4：混合乘积幂的商的下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092357-2450-DimitrovLazarovaPart4MixedProductQuotientC4",
+  "review_scope": {
+    "boundary_cases": "The smallest pair (2,1) is included and yields equality at 17/4. Theorem 4 is the k = 1 subfamily for every n ≥ 2.",
+    "correspondence": {
+      "conclusion": "The sum of the three powered mixed products divided by the six powered factors is at least the stated explicit rational expression.",
+      "correspondence": "Natural variables represent exactly the allowed integers. Arithmetic-function results enter the real field before addition, powers, subtraction, division, and comparison.",
+      "definitions": "The frozen target uses the totient, the prime-power Dedekind ψ product, and the positive-divisor sum.",
+      "hypotheses": "Only n ≥ 2 and k ≥ 1 are imposed in the frozen proposition.",
+      "reviewer": "site-review-F7lP0-Y3jCrR5-Gan9D_zn6HElTI0r3Tnbs7CayzXlk",
+      "scope": "One universally quantified inequality over all admissible pairs. The remaining three conjectures in §4 are separate bounds with their own formulas.",
+      "source_statement": "Mathematics 14(21), 3935, DOI 10.3390/math14213935, §4 Conjecture 4, PDF p. 13. Definitions appear in §1 pp. 1–2."
+    },
+    "dependencies": "The source identity uses the published PDF and frozen manuscript and Lean declaration. The separate full proof uses TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "n and k range over the naturals with inclusive bounds 2 and 1. Reading the source variables as integers in these ranges gives the same domain.",
+    "nonvacuity": "Both real denominators are strictly positive under the two original hypotheses.",
+    "preparer": "site-publication-db53241a19fc6ffdcc22e1ea5294e4e60daf7468",
+    "reviewer": "site-review-F7lP0-Y3jCrR5-Gan9D_zn6HElTI0r3Tnbs7CayzXlk",
+    "source_sha256": "95c2ae87c932eea076b86ea62c31a17b722f1e162c2190c6d7c9410d3f5940d3",
+    "target_digest": "1258818000bd494a18b71bc20fe88af31cdfc997776168e76e09f844e2c733a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stoyan Dimitrov",
+      "Meglena Lazarova"
+    ],
+    "locator": "DOI 10.3390/math14213935, Part 4, §4, Conjecture 4, p. 13. Definitions in §1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Stoyan Dimitrov and Meglena Lazarova posed Conjecture 4 and proved its k = 1 case in Theorem 4. TrureTuring’s DimitrovPartFourC4.result proves the full conjecture by combining arithmetic bounds with a cubic inequality for ordered ratios. The upstream arithmetic prerequisites retain their supplier attribution and license.",
+    "revision": "db53241a19fc6ffdcc22e1ea5294e4e60daf7468",
+    "sha256": "95c2ae87c932eea076b86ea62c31a17b722f1e162c2190c6d7c9410d3f5940d3"
+  },
+  "source_digest": "95c2ae87c932eea076b86ea62c31a17b722f1e162c2190c6d7c9410d3f5940d3",
+  "sources": {
+    "README.md": {
+      "sha256": "95c2ae87c932eea076b86ea62c31a17b722f1e162c2190c6d7c9410d3f5940d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let a : ℝ := Nat.totient n\n  let psi : ℕ := n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  (a ^ (3 * k) * (b + c) ^ (3 * k) +\n    b ^ (3 * k) * (a + c) ^ (3 * k) +\n    c ^ (3 * k) * (a + b) ^ (3 * k)) /\n    (a ^ k * b ^ k * c ^ k * (a + b) ^ k * (b + c) ^ k * (a + c) ^ k) ≥\n  (2 * N ^ (3 * k) + (N - 1) ^ (3 * k)) / (N ^ (2 * k) * (N - 1) ^ k)\n)\n",
+    "state": "preparing",
+    "target_digest": "1258818000bd494a18b71bc20fe88af31cdfc997776168e76e09f844e2c733a9"
+  },
+  "target_id": "proposition"
+}
