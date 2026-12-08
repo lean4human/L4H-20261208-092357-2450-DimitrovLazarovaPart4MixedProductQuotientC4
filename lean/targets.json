@@ -24,6 +24,30 @@
           "value": "本猜想把定理 4 的一次幂情形推广到任意正整数指数，并给出仅依赖 n 与 k 的显式下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest pair (2,1) is included and yields equality at 17/4. Theorem 4 is the k = 1 subfamily for every n ≥ 2.",
+        "correspondence": {
+          "conclusion": "The sum of the three powered mixed products divided by the six powered factors is at least the stated explicit rational expression.",
+          "correspondence": "Natural variables represent exactly the allowed integers. Arithmetic-function results enter the real field before addition, powers, subtraction, division, and comparison.",
+          "definitions": "The frozen target uses the totient, the prime-power Dedekind ψ product, and the positive-divisor sum.",
+          "hypotheses": "Only n ≥ 2 and k ≥ 1 are imposed in the frozen proposition.",
+          "reviewer": "site-review-F7lP0-Y3jCrR5-Gan9D_zn6HElTI0r3Tnbs7CayzXlk",
+          "scope": "One universally quantified inequality over all admissible pairs. The remaining three conjectures in §4 are separate bounds with their own formulas.",
+          "source_statement": "Mathematics 14(21), 3935, DOI 10.3390/math14213935, §4 Conjecture 4, PDF p. 13. Definitions appear in §1 pp. 1–2."
+        },
+        "dependencies": "The source identity uses the published PDF and frozen manuscript and Lean declaration. The separate full proof uses TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "n and k range over the naturals with inclusive bounds 2 and 1. Reading the source variables as integers in these ranges gives the same domain.",
+        "evidence": {
+          "audit_sha256": "518c101d619a96c380723870a321906d6cacd91de6e52ff6d5d68352b9641416",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16b7e7cda90c962e4b61ff3007eab891be37fa16a5455e82203ed8e1f914cbe1"
+        },
+        "nonvacuity": "Both real denominators are strictly positive under the two original hypotheses.",
+        "preparer": "site-publication-db53241a19fc6ffdcc22e1ea5294e4e60daf7468",
+        "reviewer": "site-review-F7lP0-Y3jCrR5-Gan9D_zn6HElTI0r3Tnbs7CayzXlk",
+        "source_sha256": "95c2ae87c932eea076b86ea62c31a17b722f1e162c2190c6d7c9410d3f5940d3",
+        "target_digest": "1258818000bd494a18b71bc20fe88af31cdfc997776168e76e09f844e2c733a9"
+      },
       "source": {
         "authors": [
           "Stoyan Dimitrov",
@@ -35,7 +59,7 @@
         "revision": "db53241a19fc6ffdcc22e1ea5294e4e60daf7468",
         "sha256": "95c2ae87c932eea076b86ea62c31a17b722f1e162c2190c6d7c9410d3f5940d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1258818000bd494a18b71bc20fe88af31cdfc997776168e76e09f844e2c733a9"
     }
   }
