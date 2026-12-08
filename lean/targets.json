@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092357-2450-DimitrovLazarovaPart4MixedProductQuotientC4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n \\ge 2$ and $k \\ge 1$, let $a=\\varphi(n)$, $b=\\psi(n)$, and $c=\\sigma(n)$. Then\n\n$$\\begin{aligned}&\\frac{a^{3k}(b+c)^{3k}+b^{3k}(a+c)^{3k}+c^{3k}(a+b)^{3k}}{a^kb^kc^k(a+b)^k(b+c)^k(a+c)^k}\\\\ &\\quad\\ge\\frac{2n^{3k}+(n-1)^{3k}}{n^{2k}(n-1)^k}.\\end{aligned}$$",
+          "title": "Dimitrov and Lazarova, Part 4, Conjecture 4 on a quotient of powers of mixed products",
+          "value": "The conjecture extends the exponent-one bound in Theorem 4 to every positive integral exponent, with an explicit lower bound depending only on n and k."
+        },
+        "zh": {
+          "statement": "对任意整数 $n \\ge 2$、$k \\ge 1$，令 $a=\\varphi(n)$、$b=\\psi(n)$、$c=\\sigma(n)$。则\n\n$$\\begin{aligned}&\\frac{a^{3k}(b+c)^{3k}+b^{3k}(a+c)^{3k}+c^{3k}(a+b)^{3k}}{a^kb^kc^k(a+b)^k(b+c)^k(a+c)^k}\\\\ &\\quad\\ge\\frac{2n^{3k}+(n-1)^{3k}}{n^{2k}(n-1)^k}.\\end{aligned}$$",
+          "title": "Dimitrov 与 Lazarova 第四篇猜想 4：混合乘积幂的商的下界",
+          "value": "本猜想把定理 4 的一次幂情形推广到任意正整数指数，并给出仅依赖 n 与 k 的显式下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stoyan Dimitrov",
+          "Meglena Lazarova"
+        ],
+        "locator": "DOI 10.3390/math14213935, Part 4, §4, Conjecture 4, p. 13. Definitions in §1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Stoyan Dimitrov and Meglena Lazarova posed Conjecture 4 and proved its k = 1 case in Theorem 4. TrureTuring’s DimitrovPartFourC4.result proves the full conjecture by combining arithmetic bounds with a cubic inequality for ordered ratios. The upstream arithmetic prerequisites retain their supplier attribution and license.",
+        "revision": "db53241a19fc6ffdcc22e1ea5294e4e60daf7468",
+        "sha256": "95c2ae87c932eea076b86ea62c31a17b722f1e162c2190c6d7c9410d3f5940d3"
+      },
+      "state": "preparing",
+      "target_digest": "1258818000bd494a18b71bc20fe88af31cdfc997776168e76e09f844e2c733a9"
+    }
+  }
 }
